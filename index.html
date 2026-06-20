@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelmGuard | Klasifikasi Keselamatan Pekerja</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">HG</div>
+        <div>
+          <h1>HelmGuard</h1>
+          <p>Industrial Safety Classifier</p>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <span>Fungsi Sistem</span>
+        <p>
+          HelmGuard membantu pemeriksaan awal penggunaan helm keselamatan pada pekerja
+          di area proyek, konstruksi, dan lingkungan industri.
+        </p>
+      </div>
+
+      <div class="side-card">
+        <span>Kelas Prediksi</span>
+        <ul>
+          <li>Menggunakan Helm</li>
+          <li>Tidak Menggunakan Helm</li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <span>SDGs</span>
+        <p><b>SDG 8</b> — Pekerjaan Layak dan Pertumbuhan Ekonomi</p>
+        <p><b>SDG 3</b> — Kehidupan Sehat dan Sejahtera</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div>
+          <span class="badge">Industrial Safety AI</span>
+          <h2>Klasifikasi Keselamatan Pekerja Berbasis Citra</h2>
+          <p>
+            Unggah gambar pekerja atau area kerja. Sistem akan memprediksi kategori
+            keselamatan berdasarkan penggunaan helm pada gambar.
+          </p>
+        </div>
+        <div class="helmet-icon">🦺</div>
+      </section>
+
+      <section class="workspace">
+        <div class="upload-card">
+          <div class="dropzone" id="dropArea">
+            <input type="file" id="imageUpload" accept="image/*" hidden />
+            <div class="upload-symbol">+</div>
+            <h3>Unggah Gambar</h3>
+            <p>Gunakan gambar pekerja atau area proyek dengan kepala/helm yang terlihat jelas.</p>
+            <button class="btn secondary" onclick="document.getElementById('imageUpload').click()">Pilih Gambar</button>
+          </div>
+
+          <div class="preview-box">
+            <img id="previewImage" alt="Preview gambar" />
+            <p id="previewText">Belum ada gambar yang diunggah.</p>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <div class="result-header">
+            <div>
+              <span class="mini-label">Output Model</span>
+              <h3>Hasil Analisis</h3>
+            </div>
+            <button id="predictButton" class="btn primary" onclick="predictImage()" disabled>Analisis</button>
+          </div>
+
+          <div class="result-box">
+            <h2 id="result">Memuat model...</h2>
+            <p id="confidence">Silakan tunggu hingga model siap digunakan.</p>
+          </div>
+
+          <div class="prob-box">
+            <h4>Detail Probabilitas</h4>
+            <div id="probabilities">
+              <p>Detail prediksi akan muncul setelah gambar dianalisis.</p>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <b>Catatan:</b> Sistem ini adalah prototipe klasifikasi citra.
+            Gunakan input sesuai konteks, yaitu pekerja, helm keselamatan, atau area kerja industri.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
